@@ -137,21 +137,41 @@ curl.exe -s -X POST http://localhost/ask -H "Content-Type: application/json" -d 
 
 ### Exercise 3.1/3.2: Deploy agent Part 6
 
-- Platform:
-- URL public:
+- Platform: **Render** (Blueprint/manual: Web Service `k5-day14-agent` + Key Value `k5-day14-cache`)
+- URL public: **https://k5-day14-agent-w71z.onrender.com** (Live, deploy từ commit `fbb2896`)
+- Redis trên cloud: Render **Key Value** (`type: keyvalue`, `ipAllowList: []`), `REDIS_URL` = `redis://red-dc44em5g1s2s73d9oe9g:6379`.
+- Biến môi trường đặt trên nền tảng: `AGENT_API_KEY`, `REDIS_URL`, `RATE_LIMIT_PER_MINUTE`, `DAILY_BUDGET_USD`, `ENVIRONMENT` (không ghi secret trong code).
 - Ảnh: `screenshots/dashboard.png`, `screenshots/running.png`, `screenshots/test.png`
 
 ```text
-# dán 4 mã HTTP: /health /ready /ask(no key) /ask(with key) → 200 200 401 200
+# Kết quả 4 lệnh tự kiểm (đã chạy thật trên Render):
+$ curl "$BASE/health"                                        → 200
+$ curl "$BASE/ready"                                         → 200
+$ curl -X POST "$BASE/ask" -H 'Content-Type: application/json' -d '{"question":"Hello"}'            → 401
+$ curl -X POST "$BASE/ask" -H "X-API-Key: $AGENT_API_KEY" ... -d '{"question":"Hello"}'             → 200
+
+# Chi tiết:
+GET  /health → 200 {"status":"ok"}
+GET  /ready  → 200 {"status":"ready"}
+POST /ask (no key) → 401 {"detail":"Invalid or missing API key"}
+POST /ask (key)    → 200 {"answer":"Đây là câu trả lời từ AI agent (mock)...","cost_usd":1.5e-05}
 ```
 
 ### So sánh `railway.toml` vs `render.yaml`
 
+> Cả hai đều là "config as code" để nền tảng đọc khi deploy, nhưng khác về định dạng và mô hình:
 >
+> - **Định dạng/ngôn ngữ khác nhau:** `railway.toml` (TOML) vs `render.yaml` (YAML Blueprint). Railway dùng khóa dạng `[build] builder=...` / `[deploy] healthcheckPath=...`; Render dùng danh sách `services:` với `type: web`, `runtime: docker`, `healthCheckPath: /health`.
+> - **Health check:** Railway = `healthcheckPath = "/health"`; Render = `healthCheckPath: /health` (cùng ý nghĩa).
+> - **Cách cấp cổng:** Railway tự inject `PORT` (không cần khai báo); Render cũng inject `PORT` nhưng thường khai báo `startCommand` / env.
+> - **Secret:** Render khai báo ngay trong `envVars` với `generateValue: true` (Render tự sinh) hoặc `sync: false` (điền thủ công); Railway chủ yếu set secret qua `railway variables set` / dashboard, ít khai báo trong `railway.toml`.
+> - **Redis:** Render hỗ trợ khai báo `type: redis` trong cùng Blueprint; Railway tách Redis thành service riêng trong project.
+> - **Kết luận:** `railway.toml` gọn, thiên về build/deploy policy cho một service; `render.yaml` mô tả cả hạ tầng (web + redis + env) trong một file IaC.
 
 ### Exercise 3.3: Pipeline Cloud Run (3–5 dòng)
 
->
+> `cloudbuild.yaml` định nghĩa một CI/CD pipeline 4 bước chạy khi push lên `main`: (1) **test** — cài `requirements.txt + pytest` và chạy `pytest tests/`; (2) **build** — build Docker image, gắn tag theo `$COMMIT_SHA` và `latest`, dùng `--cache-from` để tận dụng layer cache; (3) **push** — đẩy image lên Google Container Registry (GCR); (4) **deploy** — `gcloud run deploy` lên Cloud Run (region `asia-southeast1`, `min-instances=1`, `max-instances=10`, `allow-unauthenticated`, lấy secret `OPENAI_API_KEY` từ **Secret Manager**). Các bước nối nhau bằng `waitFor`, tức chỉ chạy khi bước trước thành công.
+> `service.yaml` là phần "IaC" cho Cloud Run (Knative `Service`): khai báo `minScale/maxScale`, `containerConcurrency=80`, `timeoutSeconds`, resources CPU/RAM, env từ Secret Manager, và probe `livenessProbe` → `/health`, `startupProbe` → `/ready`.
 
 ---
 

@@ -74,7 +74,7 @@ K5-<L3A|L3B>-DAY14-HoVaTen-MSSV-Deployment-Benchmark-Observability/
 - [x] **CP3** — Part 4: output 401/200/429 + giá trị cost guard.
 - [x] **CP4** — Part 5: health/readiness, scale 3 instance, `test_stateless.py`.
 - [ ] **CP5** — Part 6: code xong, checker **11/12 (40/40 checks)**; ⏳ `PASS 12/12` cần chạy lại trong WSL2 (Graceful shutdown SIGTERM).
-- [ ] **CP6** — Part 3: URL public (200/200/401/200) + `DEPLOYMENT.md` + ảnh.
+- [x] **CP6** — Part 3: URL public (200/200/401/200) + `DEPLOYMENT.md` + ảnh. — Render live: https://k5-day14-agent-w71z.onrender.com
 - [ ] **CP7** — Part 7.1: JSON load/cú pháp + eval 23/23 + CI gate.
 - [ ] **CP8** — Part 7.2: dashboard/trace/alerts + CSV scale + `BENCHMARK_REPORT.md`.
 - [ ] **Nộp** — copy `reports/`, `benchmark-results/`, đủ 7 ảnh, repo Public, không có secret.
@@ -1050,13 +1050,21 @@ railway domain              # nhận public URL
 
 > Railway tự inject `PORT`; app phải lắng nghe `${PORT:-8000}` (đã làm ở Dockerfile CP5).
 
-### 6.3. Exercise 3.2 — Deploy Render
+### 6.3. Exercise 3.2 — Deploy Render (đã chọn nền tảng chính)
 
-1. Push code lên GitHub.
-2. Vào [render.com](https://render.com) → Sign up → **New → Blueprint**.
-3. Connect GitHub repo (Render đọc `render.yaml`).
-4. Điền secret trong dashboard (`AGENT_API_KEY`, `REDIS_URL`).
-5. Deploy.
+`06-lab-complete/render.yaml` đã được viết sẵn: 1 web service (`runtime: docker`, `healthCheckPath: /health`) + 1 **Render Key Value** (`type: keyvalue`, `ipAllowList: []`), tự wire `REDIS_URL` qua `fromService`. `AGENT_API_KEY` dùng `generateValue: true` (Render tự sinh, không ghi secret vào file).
+
+Các bước:
+
+1. Commit & push code lên GitHub (repo Public).
+2. Vào [render.com](https://render.com) → **Sign up** (đăng nhập bằng GitHub) → **New → Blueprint**.
+3. Chọn repo này. Nếu Render không tự thấy file, đặt **Blueprint Path** = `06-lab-complete/render.yaml`.
+4. Kiểm tra 2 resource Render dựng ra: `k5-day14-agent` (web) + `k5-day14-cache` (Key Value). Bấm **Apply/Deploy**.
+5. Chờ build xong (lần đầu vài phút). Nếu plan `free` của Key Value không được chấp nhận, đổi `plan` trong file rồi Apply lại.
+6. Lấy **URL** (`https://k5-day14-agent.onrender.com`) và giá trị `AGENT_API_KEY` trong tab **Environment** của service.
+7. Test 4 lệnh ở mục 6.5 với `BASE=<URL Render>`; chụp `dashboard.png`, `running.png`, `test.png`; điền URL vào `DEPLOYMENT.md` và `MISSION_ANSWERS.md` Part 3.
+
+> Không dùng `sync: false` cho `AGENT_API_KEY` vì `generateValue: true` tiện hơn (Render tự sinh). Nếu muốn tự đặt key, dùng `sync: false` rồi điền trong dashboard — nhưng **không** ghi giá trị thẳng vào `render.yaml`.
 
 ### 6.4. Exercise 3.3 — Đọc Cloud Run config (1 điểm, không deploy)
 
@@ -1065,8 +1073,8 @@ railway domain              # nhận public URL
 ### 6.5. Tự kiểm tra URL public (4 lệnh của CP6)
 
 ```bash
-BASE=https://your-app.railway.app
-AGENT_API_KEY=my-secret-key
+BASE=https://k5-day14-agent.onrender.com     # ← URL Render của bạn
+AGENT_API_KEY=<giá trị AGENT_API_KEY trên Render>
 
 curl -sS -o /dev/null -w '%{http_code}\n' "$BASE/health"    # 200
 curl -sS -o /dev/null -w '%{http_code}\n' "$BASE/ready"     # 200
@@ -1082,14 +1090,14 @@ Chụp ảnh dashboard/running/test vào `screenshots/` và điền `DEPLOYMENT.
 
 ### ✅ Checklist CP6
 
-- [ ] Đã tạo **Redis trên cloud** và đặt `REDIS_URL` cho service agent.
-- [ ] Deploy thành công agent Part 6, có **URL public**.
-- [ ] `GET /health` → **200**, `GET /ready` → **200** (chứng tỏ Redis OK).
-- [ ] `POST /ask` không key → **401**, có `X-API-Key` đúng → **200**.
-- [ ] `AGENT_API_KEY` đặt bằng **biến môi trường trên nền tảng**, không ghi trong code.
-- [ ] `DEPLOYMENT.md` điền đủ (URL, platform, lệnh test, env đã đặt).
-- [ ] Đã chụp `screenshots/dashboard.png`, `running.png`, `test.png`.
-- [ ] `MISSION_ANSWERS.md` Part 3: URL + so sánh `railway.toml` vs `render.yaml` + **3–5 dòng** mô tả pipeline Cloud Run (Exercise 3.3).
+- [x] Đã tạo **Redis trên cloud** (`k5-day14-cache`, Render Key Value) và đặt `REDIS_URL` cho service agent.
+- [x] Deploy thành công agent Part 6, có **URL public**: https://k5-day14-agent-w71z.onrender.com
+- [x] `GET /health` → **200**, `GET /ready` → **200** (chứng tỏ Redis OK).
+- [x] `POST /ask` không key → **401**, có `X-API-Key` đúng → **200**.
+- [x] `AGENT_API_KEY` đặt bằng **biến môi trường trên nền tảng**, không ghi trong code.
+- [x] `DEPLOYMENT.md` điền đủ (URL, platform, lệnh test, env đã đặt).
+- [x] Đã chụp `screenshots/dashboard.png`, `running.png`, `test.png`.
+- [x] `MISSION_ANSWERS.md` Part 3: URL + so sánh `railway.toml` vs `render.yaml` + **3–5 dòng** mô tả pipeline Cloud Run (Exercise 3.3).
 
 ---
 
