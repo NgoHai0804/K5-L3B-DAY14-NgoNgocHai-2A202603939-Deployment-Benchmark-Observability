@@ -69,9 +69,9 @@ K5-<L3A|L3B>-DAY14-HoVaTen-MSSV-Deployment-Benchmark-Observability/
 ### 1.4. Checklist tiến độ (đánh dấu khi xong từng checkpoint)
 
 - [ ] **CP0** — Setup: repo đổi tên/Public, WSL2 (`posix`), Docker chạy. — ✅ Docker chạy + file nộp đã tạo; ⏳ còn cài WSL Ubuntu (`posix`) và xác nhận repo Public.
-- [ ] **CP1** — Part 1: ≥5 anti-pattern + bảng so sánh (MISSION_ANSWERS).
-- [ ] **CP2** — Part 2: 4 câu Dockerfile + size 2 image + stack compose.
-- [ ] **CP3** — Part 4: output 401/200/429 + giá trị cost guard.
+- [x] **CP1** — Part 1: ≥5 anti-pattern + bảng so sánh (MISSION_ANSWERS).
+- [x] **CP2** — Part 2: 4 câu Dockerfile + size 2 image + stack compose.
+- [x] **CP3** — Part 4: output 401/200/429 + giá trị cost guard.
 - [ ] **CP4** — Part 5: health/readiness, scale 3 instance, `test_stateless.py`.
 - [ ] **CP5** — Part 6: **`PASS 12/12`** + dán output.
 - [ ] **CP6** — Part 3: URL public (200/200/401/200) + `DEPLOYMENT.md` + ảnh.
@@ -233,12 +233,12 @@ So sánh `develop/app.py` với `production/app.py` và điền bảng vào `MIS
 
 ### ✅ Checklist CP1
 
-- [ ] Tìm được **≥5 anti-pattern** trong `develop/app.py`, mỗi cái kèm dòng code minh hoạ.
-- [ ] Gọi được bản **develop** (`curl -X POST "http://localhost:8000/ask?question=Hello"`).
-- [ ] Gọi được bản **production** (body JSON, `/ask`).
-- [ ] Bảng so sánh develop/production có **cột "Tại sao quan trọng"** đầy đủ.
-- [ ] Chỉ ra **1 anti-pattern** trong develop mà production đã sửa, kèm dòng code cụ thể.
-- [ ] Đã ghi tất cả vào mục **Part 1** của `MISSION_ANSWERS.md`.
+- [x] Tìm được **≥5 anti-pattern** trong `develop/app.py`, mỗi cái kèm dòng code minh hoạ (đã liệt kê 8 vấn đề).
+- [x] Gọi được bản **develop** (`curl -X POST "http://localhost:8000/ask?question=Hello"`).
+- [x] Gọi được bản **production** (body JSON, `/ask`).
+- [x] Bảng so sánh develop/production có **cột "Tại sao quan trọng"** đầy đủ.
+- [x] Chỉ ra **1 anti-pattern** trong develop mà production đã sửa, kèm dòng code cụ thể (dòng 24, 196-197).
+- [x] Đã ghi tất cả vào mục **Part 1** của `MISSION_ANSWERS.md`.
 
 ---
 
@@ -349,13 +349,13 @@ docker exec -it <container_id> /bin/sh
 
 ### ✅ Checklist CP2
 
-- [ ] Trả lời đủ **4 câu** của Exercise 2.1 (base image, workdir, thứ tự COPY, CMD vs ENTRYPOINT).
-- [ ] Build & chạy được `my-agent:develop`, gọi `/ask` (query param) thành công.
-- [ ] Đo size `my-agent:develop` **và** `my-agent:advanced` bằng `docker images`.
-- [ ] Tính **% chênh lệch** = `(X − Y) / X × 100` — số là số **bạn đo được**.
-- [ ] Vẽ được sơ đồ stack 2.4 (nginx → agent → redis/qdrant) + kết quả test qua nginx.
-- [ ] Biết dùng `docker ps`, `docker logs <id>`, `docker exec -it <id> /bin/sh`.
-- [ ] Đã ghi tất cả vào mục **Part 2** của `MISSION_ANSWERS.md`.
+- [x] Trả lời đủ **4 câu** của Exercise 2.1 (base image, workdir, thứ tự COPY, CMD vs ENTRYPOINT).
+- [x] Build & chạy được `my-agent:develop`, gọi `/ask` (query param) thành công.
+- [x] Đo size `my-agent:develop` (1590.5 MB) **và** `my-agent:advanced` (228.7 MB) bằng `docker images`.
+- [x] Tính **% chênh lệch** = `(X − Y) / X × 100` = **85.6%** — số đo thực tế trên máy.
+- [x] Vẽ được sơ đồ stack 2.4 (nginx → agent → redis/qdrant) + kết quả test qua nginx (`/health`, `/ask`).
+- [x] Biết dùng `docker ps`, `docker logs <id>`, `docker exec -it <id> /bin/sh`.
+- [x] Đã ghi tất cả vào mục **Part 2** của `MISSION_ANSWERS.md`.
 
 ---
 
@@ -449,12 +449,12 @@ Quan sát: các request đầu `200`, sau 10 request sẽ thấy `429`.
 
 ### ✅ Checklist CP3
 
-- [ ] Dán output `curl -i` **401** (thiếu key) và **200** (đúng key) của bản develop.
-- [ ] Lấy được **JWT token** ở `POST /auth/token` với `student` / `demo123`.
-- [ ] Gọi `/ask` với `Authorization: Bearer <token>` thành công (200).
-- [ ] Vòng lặp curl thấy được **429** (sau ~10 request với tài khoản `student`).
-- [ ] Giải thích được rate limit bảo vệ tốc độ, cost guard bảo vệ tiền (cần cả hai).
-- [ ] Đã che token trước khi dán, và ghi vào mục **Part 4** của `MISSION_ANSWERS.md`.
+- [x] Dán output `curl -i` **401** (thiếu key) và **200** (đúng key) của bản develop (thêm cả 403 key sai).
+- [x] Lấy được **JWT token** ở `POST /auth/token` với `student` / `demo123`.
+- [x] Gọi `/ask` với `Authorization: Bearer <token>` thành công (200).
+- [x] Vòng lặp curl thấy được **429** (từ request thứ 10 với tài khoản `student`).
+- [x] Giải thích được rate limit bảo vệ tốc độ, cost guard bảo vệ tiền (cần cả hai).
+- [x] Đã che token trước khi dán, và ghi vào mục **Part 4** của `MISSION_ANSWERS.md`.
 
 ---
 
