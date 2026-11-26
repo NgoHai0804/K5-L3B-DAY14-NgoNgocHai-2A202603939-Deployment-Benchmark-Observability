@@ -73,7 +73,7 @@ K5-<L3A|L3B>-DAY14-HoVaTen-MSSV-Deployment-Benchmark-Observability/
 - [x] **CP2** — Part 2: 4 câu Dockerfile + size 2 image + stack compose.
 - [x] **CP3** — Part 4: output 401/200/429 + giá trị cost guard.
 - [x] **CP4** — Part 5: health/readiness, scale 3 instance, `test_stateless.py`.
-- [ ] **CP5** — Part 6: **`PASS 12/12`** + dán output.
+- [ ] **CP5** — Part 6: code xong, checker **11/12 (40/40 checks)**; ⏳ `PASS 12/12` cần chạy lại trong WSL2 (Graceful shutdown SIGTERM).
 - [ ] **CP6** — Part 3: URL public (200/200/401/200) + `DEPLOYMENT.md` + ảnh.
 - [ ] **CP7** — Part 7.1: JSON load/cú pháp + eval 23/23 + CI gate.
 - [ ] **CP8** — Part 7.2: dashboard/trace/alerts + CSV scale + `BENCHMARK_REPORT.md`.
@@ -1000,21 +1000,21 @@ Mục tiêu: dòng cuối in **`🎉 PASS 12/12 — PRODUCTION READY!`**. Dán p
 
 ### ✅ Checklist CP5 — đối chiếu 12 tiêu chí
 
-- [ ] **Dockerfile** multi-stage (≥2 `FROM`), base slim, user non-root, có `HEALTHCHECK`, image < 500 MB.
-- [ ] **docker-compose.yml** có service agent (build) + service `redis:*` (`REDIS_URL` + `depends_on`).
-- [ ] **`.dockerignore`** loại trừ `.env`, `__pycache__`, `venv`.
-- [ ] **`GET /health`** luôn 200 (kể cả Redis chết).
-- [ ] **`GET /ready`** 200 khi OK; **503** khi Redis không kết nối được.
-- [ ] **API Key** (`X-API-Key`): thiếu/sai → 401; đúng → 200.
-- [ ] **Rate limiting**: vượt → 429; **restart agent vẫn bị 429** (state trong Redis).
-- [ ] **Cost guard**: budget gần 0 → 402.
-- [ ] **Config từ env**: `config.py` đọc env, `.env.example` đủ biến, `.env` trong `.gitignore`, không hard-code secret.
-- [ ] **Structured logging**: mọi dòng log của app là JSON hợp lệ.
-- [ ] **Graceful shutdown**: SIGTERM lúc có request → request vẫn 200; `docker stop` exit code 0 (< 10s).
-- [ ] **Public URL ready**: `railway.toml`/`render.yaml` hợp lệ; CMD dùng `${PORT:-8000}`.
-- [ ] Chạy **`python check_production_ready.py`** (đầy đủ, có Docker, trong **WSL2**) và thấy **`🎉 PASS 12/12`**.
-- [ ] Dán phần `📋 Checklist Deliverable` của output vào `MISSION_ANSWERS.md`.
-- [ ] **Không** sửa `check_production_ready.py`; **không** commit `.env`.
+- [x] **Dockerfile** multi-stage (≥2 `FROM`), base slim, user non-root, có `HEALTHCHECK`, image < 500 MB (238 MB).
+- [x] **docker-compose.yml** có service agent (build) + service `redis:*` (`REDIS_URL` + `depends_on`).
+- [x] **`.dockerignore`** loại trừ `.env`, `__pycache__`, `venv`.
+- [x] **`GET /health`** luôn 200 (kể cả Redis chết).
+- [x] **`GET /ready`** 200 khi OK; **503** khi Redis không kết nối được.
+- [x] **API Key** (`X-API-Key`): thiếu/sai → 401; đúng → 200.
+- [x] **Rate limiting**: vượt → 429; **restart agent vẫn bị 429** (state trong Redis).
+- [x] **Cost guard**: budget gần 0 → 402.
+- [x] **Config từ env**: `config.py` đọc env, `.env.example` đủ biến, `.env` trong `.gitignore`, không hard-code secret.
+- [x] **Structured logging**: mọi dòng log của app là JSON hợp lệ (12 dòng JSON).
+- [ ] **Graceful shutdown**: Docker `docker stop` **đã đạt** (exit 0, 0.8s); phần SIGTERM runtime `⚠️` **chỉ vì chạy Python trên Windows** → ⏳ cần chạy lại trong **WSL2** để ✅.
+- [x] **Public URL ready**: `railway.toml` hợp lệ; CMD dùng `${PORT:-8000}`.
+- [ ] Chạy **`python check_production_ready.py`** (đầy đủ, có Docker): hiện **11/12 (40/40 checks)**, còn `Graceful shutdown` ⚠️. ⏳ Chạy lại trong **WSL2** để đạt **`🎉 PASS 12/12`**.
+- [x] Dán phần `📋 Checklist Deliverable` của output vào `MISSION_ANSWERS.md`.
+- [x] **Không** sửa `check_production_ready.py`; **không** commit `.env`.
 
 ---
 
