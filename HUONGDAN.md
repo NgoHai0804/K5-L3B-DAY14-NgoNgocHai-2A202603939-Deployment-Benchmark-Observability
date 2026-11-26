@@ -75,7 +75,7 @@ K5-<L3A|L3B>-DAY14-HoVaTen-MSSV-Deployment-Benchmark-Observability/
 - [x] **CP4** — Part 5: health/readiness, scale 3 instance, `test_stateless.py`.
 - [ ] **CP5** — Part 6: code xong, checker **11/12 (40/40 checks)**; ⏳ `PASS 12/12` cần chạy lại trong WSL2 (Graceful shutdown SIGTERM).
 - [x] **CP6** — Part 3: URL public (200/200/401/200) + `DEPLOYMENT.md` + ảnh. — Render live: https://k5-day14-agent-w71z.onrender.com
-- [ ] **CP7** — Part 7.1: JSON load/cú pháp + eval 23/23 + CI gate.
+- [x] **CP7** — Part 7.1: JSON load/cú pháp + eval 23/23 + CI gate. — 10 file trong `reports/`, v2 fixed 100%.
 - [ ] **CP8** — Part 7.2: dashboard/trace/alerts + CSV scale + `BENCHMARK_REPORT.md`.
 - [ ] **Nộp** — copy `reports/`, `benchmark-results/`, đủ 7 ảnh, repo Public, không có secret.
 
@@ -1238,13 +1238,13 @@ jobs:
 
 ### ✅ Checklist CP7
 
-- [ ] Đã thêm metric **`agent_question_length_chars`** (Histogram) và giải thích vì sao không dùng label cho độ dài.
-- [ ] Có đủ 4 file load test **`load_v2_c1.json`, `load_v2_c10.json`, `load_v2_c50.json`, `load_v2_c100.json`**.
-- [ ] Có đủ 3 file so sánh `MOCK_SLOW_RATE`: **`load_v2_slow_0.json`, `load_v2_slow_0.03.json`, `load_v2_slow_0.1.json`**.
-- [ ] Có **`eval_v1.json`** và **`eval_v2.json`**.
-- [ ] Đã sửa `KNOWLEDGE_BASE`, **tắt/bật lại v2**, chạy eval cuối → **`eval_v2_fixed.json`** và `Quality gate ... ✅ PASS` (23/23, không regression).
-- [ ] Có job CI dùng exit code của `run_eval.py` để chặn merge (accuracy < 85%).
-- [ ] Điền `BENCHMARK_REPORT.md` mục **1 (SLO)**, **2 (hiệu năng)**, **3 (chất lượng)** bằng số thật.
+- [x] Đã thêm metric **`agent_question_length_chars`** (Histogram) và giải thích vì sao không dùng label cho độ dài.
+- [x] Có đủ 4 file load test **`load_v2_c1.json`, `load_v2_c10.json`, `load_v2_c50.json`, `load_v2_c100.json`**.
+- [x] Có đủ 3 file so sánh `MOCK_SLOW_RATE`: **`load_v2_slow_0.json`, `load_v2_slow_0.03.json`, `load_v2_slow_0.1.json`**.
+- [x] Có **`eval_v1.json`** và **`eval_v2.json`** (v2 = 91.3%, 21/23).
+- [x] Đã sửa `KNOWLEDGE_BASE`, **tắt/bật lại v2**, chạy eval cuối → **`eval_v2_fixed.json`** và `Quality gate ... ✅ PASS` (23/23, không regression).
+- [x] Có job CI (`.github/workflows/quality-gate.yml`) dùng exit code của `run_eval.py` để chặn merge (accuracy < 85%).
+- [x] Điền `BENCHMARK_REPORT.md` mục **1 (SLO)**, **2 (hiệu năng)**, **3 (chất lượng)** bằng số thật (đã copy JSON ra `reports/` gốc repo).
 
 ---
 

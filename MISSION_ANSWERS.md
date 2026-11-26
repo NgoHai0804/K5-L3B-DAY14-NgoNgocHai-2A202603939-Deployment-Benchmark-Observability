@@ -393,4 +393,8 @@ $ python check_production_ready.py
 
 | # | Hỏi gì | AI trả gì | Tự sửa / tự kiểm tra |
 |---|---|---|---|
-| 1 | | | |
+| 1 | Hướng dẫn làm Part 1 (anti-patterns) | Liệt kê 8 anti-pattern kèm số dòng | Đọc lại `develop/app.py` xác nhận từng dòng, tự chạy curl để lấy output thật |
+| 2 | Giải thích Dockerfile multi-stage & size | Giải thích builder/runtime, cách đo size | Tự build 2 image, đo bằng `docker images`, tính % chênh lệch |
+| 3 | Code Part 6 (config/auth/rate_limit/cost_guard/main/Dockerfile) | Bản tham khảo đầy đủ | Tự chạy `check_production_ready.py`, sửa lỗi `ModuleNotFoundError: redis`, đến 11/12 (40/40 checks) |
+| 4 | Cách deploy Render (render.yaml, Key Value) | Blueprint + steps | Tự thao tác trên Render: tạo Key Value + Web Service, tự test 4 endpoint (200/200/401/200) |
+| 5 | Vì sao v2 sai 2 câu eval | Chỉ ra thiếu doc HPA & JWT | Tự thêm entry vào `KNOWLEDGE_BASE`, restart v2, chạy lại eval → 23/23 |
