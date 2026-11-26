@@ -245,21 +245,82 @@ retry-after: 11
 
 ### Exercise 5.1–5.3
 
-- Liveness (`/health`) vs Readiness (`/ready`):
-- Graceful shutdown:
-- Stateless (vì sao state phải ở Redis):
+Kết quả gọi bản develop (`05-scaling-reliability/develop/app.py`, chạy `PORT=8010 python app.py`):
+
+```bash
+curl.exe -s http://127.0.0.1:8010/health
+# {"status":"ok","uptime_seconds":18.5,"version":"1.0.0","environment":"development","timestamp":"2026-11-26T13:26:27.579615+00:00","checks":{"memory":{"status":"ok","used_percent":71.1}}}
+
+curl.exe -s http://127.0.0.1:8010/ready
+# {"ready":true,"in_flight_requests":1}
+```
+
+- **Liveness (`/health`) vs Readiness (`/ready`):**
+  - `/health` (liveness): trả **200** khi process còn sống (kể cả khi dependency lỗi). Fail → platform **restart** container.
+  - `/ready` (readiness): trả **200** khi sẵn sàng nhận traffic (đã connect dependency), **503** khi chưa sẵn sàng/quá tải. Fail → Load Balancer **ngừng route** nhưng **không restart**.
+- **Graceful shutdown:** Khi nhận `SIGTERM`, app ngừng nhận request mới, chờ các request `in-flight` hoàn tất (biến `_in_flight_requests` về 0, tối đa 30s), đóng kết nối rồi mới thoát (exit code 0) → không cắt ngang request của người dùng. uvicorn bắt SIGTERM và gọi `lifespan` shutdown; `handle_sigterm` chỉ log thêm.
+- **Stateless (vì sao state phải ở Redis):** nếu lưu session trong RAM, khi scale nhiều instance, request của cùng user rơi vào instance khác sẽ không thấy session → mất hội thoại. Lưu session/history trong **Redis** thì bất kỳ instance nào cũng đọc được → scale ngang an toàn sau load balancer.
 
 ### Exercise 5.4: Load balancing — kết quả
 
-```text
-# dán các dòng X-Served-By khác nhau
+```bash
+cd 05-scaling-reliability/production
+touch .env.local
+docker compose -p k5-day14-scaling up -d --build --scale agent=3
+
+curl.exe -s http://localhost:8080/health
+# {"status":"ok","instance_id":"instance-284aa9","uptime_seconds":25.9,"storage":"redis","redis_connected":true}
+
+# 10 request POST /chat qua Nginx, đọc header X-Served-By:
+# Request  1: X-Served-By: 172.19.0.5:8000
+# Request  2: X-Served-By: 172.19.0.3:8000
+# Request  3: X-Served-By: 172.19.0.4:8000
+# Request  4: X-Served-By: 172.19.0.5:8000
+# Request  5: X-Served-By: 172.19.0.3:8000
+# Request  6: X-Served-By: 172.19.0.4:8000
+# Request  7: X-Served-By: 172.19.0.5:8000
+# Request  8: X-Served-By: 172.19.0.3:8000
+# Request  9: X-Served-By: 172.19.0.4:8000
+# Request 10: X-Served-By: 172.19.0.5:8000
 ```
+
+3 instance agent chạy sau Nginx (cổng 8080). `X-Served-By` luân phiên giữa 3 IP (`.3`, `.4`, `.5`) → Nginx chia **round-robin**. Nếu 1 instance die, Nginx bỏ qua và route sang instance khác (`proxy_next_upstream`).
 
 ### Exercise 5.5: `test_stateless.py`
 
-```text
-# dán output
+```bash
+python test_stateless.py
 ```
+
+```text
+============================================================
+Stateless Scaling Demo
+============================================================
+Session ID: 546c7a43-47f0-4498-9cb8-22c8aca19626
+
+Request 1: [instance-d490f6]  Q: What is Docker?
+Request 2: [instance-284aa9]  Q: Why do we need containers?
+Request 3: [instance-26af4d]  Q: What is Kubernetes?
+Request 4: [instance-d490f6]  Q: How does load balancing work?
+Request 5: [instance-284aa9]  Q: What is Redis used for?
+
+------------------------------------------------------------
+Total requests: 5
+Instances used: {'instance-d490f6', 'instance-284aa9', 'instance-26af4d'}
+✅ All requests served despite different instances!
+
+--- Conversation History ---
+Total messages: 10
+  [user]: What is Docker?...        [assistant]: Container là cách đóng gói app...
+  [user]: Why do we need containers?...  [assistant]: ...
+  [user]: What is Kubernetes?...    [assistant]: ...
+  [user]: How does load balancing work?...  [assistant]: ...
+  [user]: What is Redis used for?...  [assistant]: ...
+
+✅ Session history preserved across all instances via Redis!
+```
+
+**Kết luận:** 5 request của cùng một session được phục vụ bởi **3 instance khác nhau** nhưng toàn bộ **history (10 messages)** vẫn nguyên vẹn → chứng minh state nằm trong Redis, agent thực sự stateless. Đã dọn stack: `docker compose -p k5-day14-scaling down`.
 
 ---
 

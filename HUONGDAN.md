@@ -72,7 +72,7 @@ K5-<L3A|L3B>-DAY14-HoVaTen-MSSV-Deployment-Benchmark-Observability/
 - [x] **CP1** — Part 1: ≥5 anti-pattern + bảng so sánh (MISSION_ANSWERS).
 - [x] **CP2** — Part 2: 4 câu Dockerfile + size 2 image + stack compose.
 - [x] **CP3** — Part 4: output 401/200/429 + giá trị cost guard.
-- [ ] **CP4** — Part 5: health/readiness, scale 3 instance, `test_stateless.py`.
+- [x] **CP4** — Part 5: health/readiness, scale 3 instance, `test_stateless.py`.
 - [ ] **CP5** — Part 6: **`PASS 12/12`** + dán output.
 - [ ] **CP6** — Part 3: URL public (200/200/401/200) + `DEPLOYMENT.md` + ảnh.
 - [ ] **CP7** — Part 7.1: JSON load/cú pháp + eval 23/23 + CI gate.
@@ -530,13 +530,13 @@ docker compose -p k5-day14-scaling down
 
 ### ✅ Checklist CP4
 
-- [ ] Giải thích được **liveness (`/health`)** khác **readiness (`/ready`)** ở đâu.
-- [ ] Giải thích được graceful shutdown (chờ request in-flight rồi thoát, exit code 0).
-- [ ] Giải thích được vì sao state trong RAM hỏng khi chạy nhiều instance.
-- [ ] `docker compose -p k5-day14-scaling up -d --build --scale agent=3` chạy, thấy `X-Served-By` **đổi giữa các instance**.
-- [ ] `python test_stateless.py` → history còn nguyên dù nhiều instance phục vụ.
-- [ ] Đã `docker compose -p k5-day14-scaling down` để trả cổng.
-- [ ] Đã ghi tất cả vào mục **Part 5** của `MISSION_ANSWERS.md`.
+- [x] Giải thích được **liveness (`/health`)** khác **readiness (`/ready`)** ở đâu.
+- [x] Giải thích được graceful shutdown (chờ request in-flight rồi thoát, exit code 0).
+- [x] Giải thích được vì sao state trong RAM hỏng khi chạy nhiều instance.
+- [x] `docker compose -p k5-day14-scaling up -d --build --scale agent=3` chạy, thấy `X-Served-By` **đổi giữa các instance** (3 IP `.3/.4/.5`).
+- [x] `python test_stateless.py` → history còn nguyên (10 messages) dù 3 instance phục vụ.
+- [x] Đã `docker compose -p k5-day14-scaling down` để trả cổng.
+- [x] Đã ghi tất cả vào mục **Part 5** của `MISSION_ANSWERS.md`.
 
 ---
 
