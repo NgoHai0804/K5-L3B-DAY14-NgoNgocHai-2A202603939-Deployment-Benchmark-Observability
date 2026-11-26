@@ -398,3 +398,5 @@ $ python check_production_ready.py
 | 3 | Code Part 6 (config/auth/rate_limit/cost_guard/main/Dockerfile) | Bản tham khảo đầy đủ | Tự chạy `check_production_ready.py`, sửa lỗi `ModuleNotFoundError: redis`, đến 11/12 (40/40 checks) |
 | 4 | Cách deploy Render (render.yaml, Key Value) | Blueprint + steps | Tự thao tác trên Render: tạo Key Value + Web Service, tự test 4 endpoint (200/200/401/200) |
 | 5 | Vì sao v2 sai 2 câu eval | Chỉ ra thiếu doc HPA & JWT | Tự thêm entry vào `KNOWLEDGE_BASE`, restart v2, chạy lại eval → 23/23 |
+| 6 | Cách chạy CP8 (stack Docker, chaos, alerts) | Chuỗi lệnh compose + promtool + locust headless | Tự chạy, tự sửa lỗi thật: thiếu `PYTHONUSERBASE` trong Dockerfile (agent crash), cổng 3000 trùng (map Grafana sang 3001), self-check `!override` cho compose |
+| 7 | Đọc số liệu observability | Hướng dẫn lấy trace_id từ log, API /api/v1/alerts | Tự poll Prometheus để lấy thời gian alert firing, tự chụp ảnh Grafana/Jaeger/Prometheus |

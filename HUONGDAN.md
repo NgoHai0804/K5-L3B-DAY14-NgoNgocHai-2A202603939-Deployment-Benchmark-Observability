@@ -76,7 +76,7 @@ K5-<L3A|L3B>-DAY14-HoVaTen-MSSV-Deployment-Benchmark-Observability/
 - [ ] **CP5** — Part 6: code xong, checker **11/12 (40/40 checks)**; ⏳ `PASS 12/12` cần chạy lại trong WSL2 (Graceful shutdown SIGTERM).
 - [x] **CP6** — Part 3: URL public (200/200/401/200) + `DEPLOYMENT.md` + ảnh. — Render live: https://k5-day14-agent-w71z.onrender.com
 - [x] **CP7** — Part 7.1: JSON load/cú pháp + eval 23/23 + CI gate. — 10 file trong `reports/`, v2 fixed 100%.
-- [ ] **CP8** — Part 7.2: dashboard/trace/alerts + CSV scale + `BENCHMARK_REPORT.md`.
+- [x] **CP8** — Part 7.2: dashboard/trace/alerts + CSV scale + `BENCHMARK_REPORT.md`. — 4 ảnh observability, 3 chaos experiment, promtool PASS, down stack.
 - [ ] **Nộp** — copy `reports/`, `benchmark-results/`, đủ 7 ảnh, repo Public, không có secret.
 
 ---
@@ -1379,17 +1379,19 @@ cp -r 06-lab-complete/benchmark-observability/production/benchmark-results/. ben
 
 ### ✅ Checklist CP8
 
-- [ ] Stack chạy với **cùng `-p k5-day14-observability`** cho mọi lệnh (`up`, `logs`, `run`, `down`).
-- [ ] `promtool test rules /p/alert_rules_test.yml` → **PASS**.
-- [ ] Đã chạy Locust tạo tải (~30 user) và thấy dashboard Grafana nhảy số.
-- [ ] Ảnh **`grafana-dashboard.png`** (đang có tải, thấy Golden Signals).
-- [ ] Ảnh **`jaeger-slow-trace.png`** (span chậm nhất + số ms) và **`jaeger-error-trace.png`** (có event `exception`).
-- [ ] Ít nhất **2 thí nghiệm** "phá hệ thống" + ghi **thời gian từ lúc đổi → alert firing**.
-- [ ] Ảnh **`prometheus-alert-firing.png`** thấy **≥2 alert cùng firing**.
-- [ ] Benchmark scale: có **`benchmark-results/scale_1_stats.csv`** và **`scale_3_stats.csv`** (Locust headless).
-- [ ] Điền `BENCHMARK_REPORT.md` mục **4 (observability + chaos + trace)**, **5 (scaling)**, **6 (kết luận)**.
-- [ ] Đã copy JSON/CSV ra `reports/` và `benchmark-results/` ở gốc repo.
-- [ ] Đã dọn stack: `docker compose -p k5-day14-observability down -v` (sau khi chụp ảnh/chép log).
+- [x] Stack chạy với **cùng `-p k5-day14-observability`** cho mọi lệnh (`up`, `logs`, `run`, `down`).
+- [x] `promtool test rules /p/alert_rules_test.yml` → **PASS** (SUCCESS).
+- [x] Đã chạy Locust tạo tải (~30 user) và thấy dashboard Grafana nhảy số.
+- [x] Ảnh **`grafana-dashboard.png`** (đang có tải, thấy Golden Signals: 11.3 req/s, err 0.81%, p95 296ms).
+- [x] Ảnh **`jaeger-slow-trace.png`** (span chậm nhất + số ms) và **`jaeger-error-trace.png`** (có event `exception`).
+- [x] Ít nhất **2 thí nghiệm** "phá hệ thống" + ghi **thời gian từ lúc đổi → alert firing** (A ~1m38s, B ~2m27s, D ~45s).
+- [x] Ảnh **`prometheus-alert-firing.png`** thấy **≥2 alert cùng firing** (AgentHighErrorRate + AgentHighLatencyP95).
+- [x] Benchmark scale: có **`benchmark-results/scale_1_stats.csv`** và **`scale_3_stats.csv`** (Locust headless).
+- [x] Điền `BENCHMARK_REPORT.md` mục **4 (observability + chaos + trace)**, **5 (scaling)**, **6 (kết luận)**.
+- [x] Đã copy JSON/CSV ra `reports/` và `benchmark-results/` ở gốc repo.
+- [x] Đã dọn stack: `docker compose -p k5-day14-observability down -v`.
+
+> Ghi chú môi trường: cổng 3000 đã bị app khác chiếm nên Grafana được map **3001→3000** bằng `docker-compose.override.yml` tạm thời (đã xoá sau khi xong); production `Dockerfile` được thêm `ENV PYTHONUSERBASE=/home/agent/.local` để user non-root thấy package.
 
 ---
 
