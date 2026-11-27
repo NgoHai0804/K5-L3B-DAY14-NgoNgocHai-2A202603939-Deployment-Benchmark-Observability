@@ -59,11 +59,11 @@ cp -r 06-lab-complete/benchmark-observability/production/benchmark-results/. ben
 
 ## Tự kiểm tra trước khi nộp
 
-- [ ] Tên repo đúng mẫu, repo Public, mở link ở cửa sổ ẩn danh không bị 404.
-- [ ] Trong `06-lab-complete/`: `python check_production_ready.py` báo `PASS 12/12` (bản đầy đủ, có Docker).
-- [ ] `MISSION_ANSWERS.md` trả lời đủ Part 1–5, có dán output script chấm và mục AI log.
-- [ ] `DEPLOYMENT.md` có URL chạy được: `/health` và `/ready` trả 200, `/ask` không có key trả 401, có key trả 200 (4 lệnh ở CP6).
-- [ ] `BENCHMARK_REPORT.md` điền đủ; `reports/`, `benchmark-results/` và 7 ảnh trong `screenshots/` có mặt.
-- [ ] Số trong `BENCHMARK_REPORT.md` khớp file JSON/CSV.
-- [ ] Không có `.env` hay secret trong repo và lịch sử commit (`git log --all --oneline -- '*.env' '.env'` không in gì).
-- [ ] Không có email, số điện thoại trong bài.
+- [x] Tên repo đúng mẫu: tên hiện tại `K5-L3B-DAY14-NgoNgocHai-2A202603939-Deployment-Benchmark-Observability` (đúng `K5-<L3B>-DAY14-HoVaTen-MSSV-...`). ⏳ **CÒN LẠI: xác nhận repo Public** (mở link ở cửa sổ ẩn danh không 404).
+- [ ] Trong `06-lab-complete/`: `python check_production_ready.py` báo `PASS 12/12` (bản đầy đủ, có Docker). — Hiện **11/12 (40/40 checks)** trên Windows; ⚠️ `Graceful shutdown` chỉ đạt khi chạy **trong WSL2** (`os.name == posix`).
+- [x] `MISSION_ANSWERS.md` trả lời đủ Part 1–5, có dán output script chấm (mục Part 6) và mục AI log.
+- [x] `DEPLOYMENT.md` có URL chạy được: `/health` 200, `/ready` 200, `/ask` không key 401, có key 200 (URL Render: https://k5-day14-agent-w71z.onrender.com).
+- [x] `BENCHMARK_REPORT.md` điền đủ mục 1–6; `reports/` (10 JSON), `benchmark-results/` (2 CSV) và **7 ảnh** trong `screenshots/` có mặt.
+- [x] Số trong `BENCHMARK_REPORT.md` khớp file JSON/CSV (đã đối chiếu eval accuracy 4.35%/91.3%/100%, load p95/p99, scale_1/scale_3).
+- [x] Không có `.env` hay secret trong repo và lịch sử commit (`git log --all --oneline -- '*.env' '.env'` không in gì; `.env.local` đã được gitignore; không có `sk-...`/`password123` trong `06-lab-complete`).
+- [x] Không có email, số điện thoại trong bài (đã quét `.md/.json/.txt/.csv` — không có).

@@ -1399,14 +1399,14 @@ cp -r 06-lab-complete/benchmark-observability/production/benchmark-results/. ben
 
 ### Tự kiểm tra trước khi nộp (theo SUBMISSION.md)
 
-- [ ] Tên repo đúng mẫu, Public, mở link ở cửa sổ ẩn danh không bị 404.
-- [ ] Trong `06-lab-complete/`: `python check_production_ready.py` báo **`PASS 12/12`** (đầy đủ, có Docker, chạy trong WSL2).
-- [ ] `MISSION_ANSWERS.md` trả lời đủ Part 1–5, có dán output script chấm và mục **AI log**.
-- [ ] `DEPLOYMENT.md` có URL chạy được (`/health` 200, `/ready` 200, `/ask` không key 401, có key 200).
-- [ ] `BENCHMARK_REPORT.md` điền đủ; `reports/`, `benchmark-results/` và 7 ảnh trong `screenshots/` có mặt.
-- [ ] Số trong `BENCHMARK_REPORT.md` khớp file JSON/CSV.
-- [ ] Không có `.env`/secret trong repo và lịch sử commit: `git log --all --oneline -- '*.env' '.env'` không in gì.
-- [ ] Không có email, số điện thoại trong bài.
+- [x] Tên repo đúng mẫu (`K5-L3B-DAY14-NgoNgocHai-2A202603939-Deployment-Benchmark-Observability`). ⏳ **CÒN LẠI: xác nhận repo Public**.
+- [ ] Trong `06-lab-complete/`: `python check_production_ready.py` báo **`PASS 12/12`** (đầy đủ, có Docker, chạy trong WSL2). — Hiện **11/12 (40/40 checks)** trên Windows; ⚠️ Graceful shutdown cần WSL2.
+- [x] `MISSION_ANSWERS.md` trả lời đủ Part 1–5, có dán output script chấm (Part 6) và mục **AI log**.
+- [x] `DEPLOYMENT.md` có URL chạy được (`/health` 200, `/ready` 200, `/ask` không key 401, có key 200).
+- [x] `BENCHMARK_REPORT.md` điền đủ mục 1–6; `reports/` (10 JSON), `benchmark-results/` (2 CSV) và 7 ảnh trong `screenshots/` có mặt.
+- [x] Số trong `BENCHMARK_REPORT.md` khớp file JSON/CSV (đã đối chiếu).
+- [x] Không có `.env`/secret trong repo và lịch sử commit: `git log --all --oneline -- '*.env' '.env'` không in gì.
+- [x] Không có email, số điện thoại trong bài.
 
 ### Lỗi hay gặp & cách xử lý
 
