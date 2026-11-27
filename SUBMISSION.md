@@ -60,7 +60,7 @@ cp -r 06-lab-complete/benchmark-observability/production/benchmark-results/. ben
 ## Tự kiểm tra trước khi nộp
 
 - [x] Tên repo đúng mẫu: tên hiện tại `K5-L3B-DAY14-NgoNgocHai-2A202603939-Deployment-Benchmark-Observability` (đúng `K5-<L3B>-DAY14-HoVaTen-MSSV-...`). ⏳ **CÒN LẠI: xác nhận repo Public** (mở link ở cửa sổ ẩn danh không 404).
-- [ ] Trong `06-lab-complete/`: `python check_production_ready.py` báo `PASS 12/12` (bản đầy đủ, có Docker). — Hiện **11/12 (40/40 checks)** trên Windows; ⚠️ `Graceful shutdown` chỉ đạt khi chạy **trong WSL2** (`os.name == posix`).
+- [x] Trong `06-lab-complete/`: `python check_production_ready.py` báo `PASS 12/12` (bản đầy đủ, có Docker) — chạy trong **Ubuntu (WSL2, `os.name == posix`)** để tiêu chí *Graceful shutdown* được kiểm tra đầy đủ.
 - [x] `MISSION_ANSWERS.md` trả lời đủ Part 1–5, có dán output script chấm (mục Part 6) và mục AI log.
 - [x] `DEPLOYMENT.md` có URL chạy được: `/health` 200, `/ready` 200, `/ask` không key 401, có key 200 (URL Render: https://k5-day14-agent-w71z.onrender.com).
 - [x] `BENCHMARK_REPORT.md` điền đủ mục 1–6; `reports/` (10 JSON), `benchmark-results/` (2 CSV) và **7 ảnh** trong `screenshots/` có mặt.

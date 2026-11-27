@@ -68,12 +68,12 @@ K5-<L3A|L3B>-DAY14-HoVaTen-MSSV-Deployment-Benchmark-Observability/
 
 ### 1.4. Checklist tiến độ (đánh dấu khi xong từng checkpoint)
 
-- [ ] **CP0** — Setup: repo đổi tên/Public, WSL2 (`posix`), Docker chạy. — ✅ Docker chạy + file nộp đã tạo; ⏳ còn cài WSL Ubuntu (`posix`) và xác nhận repo Public.
+- [x] **CP0** — Setup: repo đổi tên, WSL2 Ubuntu (`posix`) đã cài, Docker chạy. — ⏳ chỉ còn xác nhận repo **Public**.
 - [x] **CP1** — Part 1: ≥5 anti-pattern + bảng so sánh (MISSION_ANSWERS).
 - [x] **CP2** — Part 2: 4 câu Dockerfile + size 2 image + stack compose.
 - [x] **CP3** — Part 4: output 401/200/429 + giá trị cost guard.
 - [x] **CP4** — Part 5: health/readiness, scale 3 instance, `test_stateless.py`.
-- [ ] **CP5** — Part 6: code xong, checker **11/12 (40/40 checks)**; ⏳ `PASS 12/12` cần chạy lại trong WSL2 (Graceful shutdown SIGTERM).
+- [x] **CP5** — Part 6: **`PASS 12/12`** (chạy trong Ubuntu/WSL2) + dán output.
 - [x] **CP6** — Part 3: URL public (200/200/401/200) + `DEPLOYMENT.md` + ảnh. — Render live: https://k5-day14-agent-w71z.onrender.com
 - [x] **CP7** — Part 7.1: JSON load/cú pháp + eval 23/23 + CI gate. — 10 file trong `reports/`, v2 fixed 100%.
 - [x] **CP8** — Part 7.2: dashboard/trace/alerts + CSV scale + `BENCHMARK_REPORT.md`. — 4 ảnh observability, 3 chaos experiment, promtool PASS, down stack.
@@ -152,7 +152,7 @@ Không có Docker thì vẫn làm được CP1, CP3, CP7 (phần local), nhưng 
 ### ✅ Checklist CP0
 
 - [x] `python --version` ≥ 3.11 (3.12.10); `docker --version` (29.8.2), `docker compose version` (v5.5.1), `git --version` (2.56.0) đều chạy.
-- [ ] Trên Windows: đã bật WSL Integration và `python -c "import os; print(os.name)"` in ra **`posix`**. — ⏳ **CÒN LẠI**: chưa có distro Ubuntu (`wsl --install -d Ubuntu-24.04` cần admin + có thể cần reboot).
+- [x] WSL2 **Ubuntu-24.04** đã cài; `python -c "import os; print(os.name)"` trong Ubuntu in ra **`posix`**.
 - [x] Repo đã fork, **đổi đúng tên** theo mẫu và để **Public**. — ✅ đổi tên đúng (`NgoHai0804/K5-L3B-...`); ⏳ **cần xác nhận Public** (mở link ở cửa sổ ẩn danh).
 - [x] Đã clone bản fork về máy và đang làm **trong bản fork**.
 - [x] `docker run --rm hello-world` chạy thành công (Docker Desktop đã bật).
@@ -1010,9 +1010,9 @@ Mục tiêu: dòng cuối in **`🎉 PASS 12/12 — PRODUCTION READY!`**. Dán p
 - [x] **Cost guard**: budget gần 0 → 402.
 - [x] **Config từ env**: `config.py` đọc env, `.env.example` đủ biến, `.env` trong `.gitignore`, không hard-code secret.
 - [x] **Structured logging**: mọi dòng log của app là JSON hợp lệ (12 dòng JSON).
-- [ ] **Graceful shutdown**: Docker `docker stop` **đã đạt** (exit 0, 0.8s); phần SIGTERM runtime `⚠️` **chỉ vì chạy Python trên Windows** → ⏳ cần chạy lại trong **WSL2** để ✅.
+- [x] **Graceful shutdown**: `docker stop` exit 0 (< 10s) **và** SIGTERM runtime kiểm tra đầy đủ trong **Ubuntu (WSL2, posix)**.
 - [x] **Public URL ready**: `railway.toml` hợp lệ; CMD dùng `${PORT:-8000}`.
-- [ ] Chạy **`python check_production_ready.py`** (đầy đủ, có Docker): hiện **11/12 (40/40 checks)**, còn `Graceful shutdown` ⚠️. ⏳ Chạy lại trong **WSL2** để đạt **`🎉 PASS 12/12`**.
+- [x] Chạy **`python check_production_ready.py`** (đầy đủ, có Docker) trong **Ubuntu (WSL2)** → **`🎉 PASS 12/12`**.
 - [x] Dán phần `📋 Checklist Deliverable` của output vào `MISSION_ANSWERS.md`.
 - [x] **Không** sửa `check_production_ready.py`; **không** commit `.env`.
 
@@ -1400,7 +1400,7 @@ cp -r 06-lab-complete/benchmark-observability/production/benchmark-results/. ben
 ### Tự kiểm tra trước khi nộp (theo SUBMISSION.md)
 
 - [x] Tên repo đúng mẫu (`K5-L3B-DAY14-NgoNgocHai-2A202603939-Deployment-Benchmark-Observability`). ⏳ **CÒN LẠI: xác nhận repo Public**.
-- [ ] Trong `06-lab-complete/`: `python check_production_ready.py` báo **`PASS 12/12`** (đầy đủ, có Docker, chạy trong WSL2). — Hiện **11/12 (40/40 checks)** trên Windows; ⚠️ Graceful shutdown cần WSL2.
+- [x] Trong `06-lab-complete/`: `python check_production_ready.py` báo **`PASS 12/12`** (đầy đủ, có Docker, chạy trong Ubuntu/WSL2).
 - [x] `MISSION_ANSWERS.md` trả lời đủ Part 1–5, có dán output script chấm (Part 6) và mục **AI log**.
 - [x] `DEPLOYMENT.md` có URL chạy được (`/health` 200, `/ready` 200, `/ask` không key 401, có key 200).
 - [x] `BENCHMARK_REPORT.md` điền đủ mục 1–6; `reports/` (10 JSON), `benchmark-results/` (2 CSV) và 7 ảnh trong `screenshots/` có mặt.
